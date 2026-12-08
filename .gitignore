@@ -1,3 +1,32 @@
 node_modules/
 dist/
 .DS_Store
+
+# Keep original photos and videos out of the repository.
+photos/
+videos/
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[gG][iI][fF]
+*.[wW][eE][bB][pP]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[dD][nN][gG]
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[mM]4[vV]
+*.[aA][vV][iI]
+*.[mM][kK][vV]
+*.[wW][eE][bB][mM]
+*.[mM][tT][sS]
+
+# Only the selected website snippets and their posters are approved for tracking.
+!/public/media/performance-1859-0058.mp4
+!/public/media/performance-1859-0058.jpg
+!/public/media/rehearsal-1569-0034.mp4
+!/public/media/rehearsal-1569-0034.jpg
+!/public/media/rehearsal-8311-0016.mp4
+!/public/media/rehearsal-8311-0016.jpg

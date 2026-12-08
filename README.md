@@ -21,7 +21,9 @@ The Home, Meet, Watch, Join and Book pages have separate HTML files, so direct l
 - `src/main.ts`: general page copy and translations in the `en` and `no` objects. Ask each member to approve their name and bio before publication.
 - `src/settings.ts`: the Basin form endpoint and optional **public** contact details. Leave public details blank unless their owner approves publication.
 
-For small images, put files in `public/media/` and use paths like `/media/adria.jpg` in `src/content.ts`; paths are adjusted for a GitHub Pages subpath. Use descriptive alt text, not a filename. For videos, keep original files outside the repository. Add approved web-ready MP4s and posters either in `public/media/` when small enough, or on an approved media host. Add their URLs, English and Norwegian titles and descriptions, and choreography credit to `clips`. Supply a caption track when speech or meaningful audio needs one. Videos use controls, poster images and `preload="none"`; they do not autoplay.
+Keep original photos and videos in the separate `articladies-media` folder outside the repository. The ignore rules also exclude common photo and video formats inside the repository, except for the three selected clips and their posters. New media stays out of Git unless explicitly allowed in `.gitignore` after approval. Ignore rules do not remove files already tracked.
+
+For approved images, use paths like `/media/adria.jpg` in `src/content.ts`; paths are adjusted for a GitHub Pages subpath. Use descriptive alt text, not a filename. Add approved web-ready MP4s and posters either in `public/media/` when small enough and explicitly allowed in `.gitignore`, or on an approved media host. Add their URLs, English and Norwegian titles and descriptions, and choreography credit to `clips`. Supply a caption track when speech or meaningful audio needs one. Videos use controls, poster images and `preload="none"`; they do not autoplay.
 
 Only publish photographs, footage and music after securing the necessary permissions. GitHub Pages has site and bandwidth limits; don't commit large original footage.
 
