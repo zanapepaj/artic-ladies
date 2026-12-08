@@ -46,7 +46,7 @@ export const members: Member[] = [
     },
   },
   {
-    name: "Theresa",
+    name: "Therese",
     bio: {
       en: "Our blonde beauty, bringing her own sparkle to the floor.",
       no: "Vår blonde skjønnhet, som setter sin egen glans på dansegulvet.",
