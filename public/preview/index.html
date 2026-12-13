@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mambo in Stavanger • Group preview</title>
+<link rel="stylesheet" href="./preview.css">
+<header><a class="brand" href="#"><i class="mark"></i>MAMBO<br>STAVANGER</a>
+<nav><a href="#groups" data-no="Gruppene">Groups</a><a href="#story" data-no="Film">Film</a><a href="#people" data-no="Folkene">People</a><a href="#join" data-no="Bli med">Join us</a></nav>
+<div class="row"><button class="book" onclick="book()" data-no="Bestill show ↗">Book a show ↗</button><button class="sound" onclick="music()"><span class="wave">ıIıIı</span><span data-no="Musikk">Music</span></button><button id="lang">NO</button></div></header>
+<main>
+<div class="hero">
+<video id="hero" muted playsinline loop aria-label="Artic Ladies"></video>
+<div class="cover"><div class="micro"><span class="dot">●</span> &nbsp; SALSA &nbsp; / &nbsp; MAMBO &nbsp; + &nbsp; STAVANGER, NO</div>
+<h1>MAMBO<em>in Stavanger.</em></h1>
+<p data-no="Hør bassen. Se fotarbeidet. Bli med på gulvet.">Hear the bass. Watch the footwork. Then get on the floor with us.</p>
+<div class="actions"><a class="cta" href="#groups" data-no="Finn din gruppe ↓">Find your group ↓</a><button onclick="cinema()" data-no="▷ &nbsp; Se oss danse">▷ &nbsp; Watch us dance</button></div></div></div>
+<div class="controls"><button id="toggle"></button><span class="line"></span><span class="micro" data-no="Artic Ladies / Øving">Artic Ladies / Studio</span><a href="#story" data-no="Mer film ↘">More film ↘</a></div>
+<section id="groups" class="light">
+<div class="split"><div class="disc"><button style="--r:0"><span>01</span></button><button style="--r:9%"><span>02</span></button><button style="--r:18%"><span>03</span></button><div class="label">MAMBO<i class="hole"></i><small id="side"></small></div></div>
+<div><small data-no="01 &nbsp; / &nbsp; Tre grupper">01 &nbsp; / &nbsp; Three groups</small><h2 style="margin-top:18px" data-no="Velg <em>spor.</em>">Pick your <em>track.</em></h2><div class="tracks"></div><div aria-live="polite" id="detail"></div><button class="under" id="interest"></button></div></div>
+<div class="quiz row"><h3 data-no="Hvilken danser er <em>du?</em>">Which dancer are <em>you?</em></h3><button class="cta" onclick="quiz()" data-no="Finn din stil ↗">Find my style ↗</button></div>
+</section>
+<section class="dark" id="story"><small data-no="02 / Artic Ladies · To øyeblikk">02 / Artic Ladies · Two moments</small><h2 data-no="Inne i <em>studioet.</em>">Inside the <em>studio.</em></h2>
+<div class="screen"><video id="cut" controls playsinline muted preload="none" aria-label="Artic Ladies"></video></div>
+<div class="row"><div class="switch"><button onclick="scene(0)" data-no="01 &nbsp; I speilet">01 &nbsp; In the mirror</button><button onclick="scene(1)" data-no="02 &nbsp; På nært hold">02 &nbsp; Up close</button></div><small data-no="Velg et kapittel ↑">Switch scenes ↑</small></div></section>
+<section class="light people" id="people"><small data-no="03 / Koreografene">03 / Choreographers</small>
+<h2 data-no="Møt folkene <em>bak trinnene.</em>">Meet the people<br><em>behind the moves.</em></h2>
+<div class="split"><article><div class="portrait"><span aria-hidden="true">Adria</span></div><h3>Adria</h3><p data-no="Artic Ladies · Koreografi i mambo og salsa">Artic Ladies · Mambo and salsa choreography</p><a class="under" href="#groups" onclick="track(0)">Artic Ladies ↗</a></article>
+<article><div class="portrait"><span aria-hidden="true">Allen</span></div><h3>Allen</h3><p data-no="Mambo Wolves · Mambokoreografi">Mambo Wolves · Mambo choreography</p><a class="under" href="#groups" onclick="track(1)">Mambo Wolves ↗</a></article></div></section>
+<section class="split bts"><figure><video controls playsinline muted preload="none" id="mirror" aria-label="Artic Ladies"></video><small>Artic Ladies / Stavanger</small></figure>
+<div><small data-no="04 / Bak kulissene">04 / Behind the scenes</small><h2 data-no="Én gang <em>til.</em>">One more <em>time.</em></h2><p data-no="På øving teller vi høyt. Vi tar vendingen en gang til. Og så en gang til, bare fordi den satt.">In the studio we count out loud. We take the turn again. And once more, just because that one felt good.</p>
+<button class="under" onclick="people()" data-no="Bli kjent med Artic Ladies ↗">Meet Artic Ladies ↗</button></div></section>
+<section class="end" id="join"><small>05 &nbsp; / &nbsp; Mambo in Stavanger</small><h2 data-no="Neste låt?<br><em>Dans med oss.</em>">Next song?<br><em>Dance with us.</em></h2><button class="cta" onclick="join(3)" data-no="Jeg vil danse ↗">I want to dance ↗</button></section>
+</main>
+<footer><a href="#">MAMBO ↑</a><small data-no="Forhåndsvisning · Ingen innsending">Group preview · No submissions</small><button onclick="book()" data-no="Bestill show ↗">Book a show ↗</button></footer>
+<audio preload="none" loop src="./afterglow.wav"></audio>
+<dialog><div class="row"><small>MAMBO / STAVANGER</small><button id="exit" data-no="Lukk ×">Close ×</button></div><div id="panel"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const films=['../media/rehearsal-8311-0016','../media/rehearsal-1569-0034']
+const hero=$('#hero'),cut=$('#cut'),dialog=$('dialog'),panel=$('#panel'),audio=$('audio')
+const names=['Artic Ladies','Mambo Wolves','Wednesday Couples']
+let no=false,current=0,manual=false
+const t=(a,b)=>no?b:a
+function load(v,i){v.poster=films[i]+'.jpg';v.src=films[i]+'.mp4'}
+load(hero,1);load($('#mirror'),0)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function play(v){v.play().catch(e=>{if(e.name!=='AbortError'&&e.name!=='NotAllowedError')alert(e.message)})}
+function toggle(){ $('#toggle').textContent=hero.paused?t('▷ Play','▷ Spill av'):t('Ⅱ Pause','Ⅱ Pause') }
+hero.onplay=hero.onpause=toggle
+$('#toggle').onclick=()=>{manual=!hero.paused;manual?hero.pause():play(hero)}
+function auto(){if(!manual&&!dialog.open&&!reduced.matches&&hero.getBoundingClientRect().bottom>0&&!document.hidden)play(hero);else hero.pause()}
+new IntersectionObserver(auto).observe(hero);reduced.onchange=auto;document.onvisibilitychange=auto
+function scene(i){
+ const running=!cut.paused
+ load(cut,i)
+ if(!reduced.matches)cut.animate([{opacity:.35},{opacity:1}],{duration:360})
+ if(running)play(cut)
+ all('.switch button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+}
+scene(0)
+function track(i){
+ current=i
+ $('.label').style.transform=`rotate(${[0,-20,24][i]}deg)`
+ $('.label').style.background=['#ff503c','#bdb2ff','#f4bd49'][i]
+ $('#side').textContent=`Nº 0${i+1}`
+ all('.disc button,.track').forEach((b,j)=>{b.setAttribute('aria-pressed',j%3===i);b.setAttribute('aria-label',names[j%3]);b.onclick=()=>track(j%3)})
+ $('#detail').textContent=[
+ t('Women’s salsa and mambo choreography with Adria. Usually Mondays, 19:45–21:00 at The Stage, Stavanger. Intermediate performance group. All levels can enquire.','Salsa og mambo for kvinner med Adria. Vanligvis mandager kl. 19.45–21.00 på The Stage i Stavanger. Oppvisningsgruppe på mellomnivå. Alle kan ta kontakt.'),
+ t('Men’s mambo choreography with Allen. Sharp footwork, rhythm and room for your own style.','Mambokoreografi for menn med Allen. Presist fotarbeid, rytme og rom for din egen stil.'),
+ t('Partner dancing on Wednesdays. Explore turns, leading and following, and the small signals that make two people move together.','Pardans på onsdager. Utforsk vendinger, føring og følging, og de små signalene som får to til å danse sammen.')][i]
+ $('#interest').textContent=t('Enquire about ','Spør om ')+names[i]+' ↗'
+ $('#interest').onclick=()=>join(i)
+}
+$('.tracks').innerHTML=names.map((n,i)=>`<button class="track"><small>0${i+1}</small>${n}<b>↗</b></button>`).join('')
+function translate(){
+ document.documentElement.lang=no?'nb':'en'
+ all('[data-no]').forEach(e=>{e.dataset.en??=e.innerHTML;e.innerHTML=no?e.dataset.no:e.dataset.en})
+ $('#lang').textContent=no?'EN':'NO';toggle();track(current);soundLabel()
+}
+$('#lang').onclick=()=>{no=!no;translate()};translate()
+function show(html,film=false){
+ hero.pause();all('main video').forEach(v=>v.pause())
+ dialog.classList.toggle('film',film);panel.innerHTML=html
+ if(!dialog.open)dialog.showModal()
+ $('#exit').focus()
+}
+$('#exit').onclick=()=>dialog.close()
+dialog.onclose=()=>{panel.replaceChildren();auto()}
+function cinema(){show('<video controls playsinline muted aria-label="Artic Ladies"></video>',true);let v=$('dialog video');load(v,1);play(v)}
+function join(i){
+ show(`<h3>${t('Dance with us','Dans med oss')}</h3><label>${t('I’m interested in','Jeg er interessert i')}<select>${[...names,t('Help me choose','Hjelp meg å velge')].map((n,j)=>`<option ${j===i?'selected':''}>${n}</option>`).join('')}</select></label><p>${t('Prototype only. No personal details are collected or sent.','Dette er en skisse. Ingen personopplysninger samles inn eller sendes.')}</p>`)
+}
+function book(){show(`<h3>${t('Book a show','Bestill show')}</h3><p>${t('Tell us the date, venue and occasion. An enquiry is not a reservation. Preview only.','Fortell oss om dato, sted og anledning. En forespørsel er ikke en reservasjon. Kun en skisse.')}</p><button class="under" onclick="cinema()">▷ Artic Ladies</button>`)}
+function quiz(step=0){
+ const answers=step?[['Women’s salsa & mambo','Salsa og mambo for kvinner',0],['Men’s mambo footwork','Mambo for menn',1],['Show me both','Vis meg begge',3]]:[['Hitting a break in formation','Treffe en markering sammen',4],['Trading turns with a partner','Bytte på å snurre i pardans',2],['A bit of everything','Litt av alt',3]]
+ show(`<h3>${step?t('Which line-up?','Hvilken gruppe?'):t('What draws you in?','Hva frister mest?')}</h3>`+answers.map(([a,b,i])=>`<button class="answer" onclick="${i===4?'quiz(1)':`result(${i})`}">${t(a,b)} ↗</button>`).join(''))
+}
+function result(i){
+ if(i<3)track(i)
+ show(`<h3>${names[i]||t('Keep it open','Hold det åpent')}</h3><p>${i<3?$('#detail').textContent:t('Compare the groups or ask us to help you choose.','Sammenlign gruppene eller spør oss om råd.')}</p><button class="answer" onclick="quiz()">${t('Try again','Prøv igjen')}</button><button class="cta" onclick="join(${i})">${t('I’m interested','Jeg er interessert')} ↗</button>`)
+}
+function people(){show(`<h3>Artic Ladies</h3><p>Adria · Zana · Elena · Daniela · Therese · Hilde · Ingrid · Maia</p><p>${t('Glasses on, sass ready. Hilde brings both.','Brillene på og attituden klar. Hilde stiller med begge deler.')}</p><p>${t('Maia brings ballroom, ballet and capoeira to the floor.','Maia har bakgrunn fra selskapsdans, ballett og capoeira.')}</p><button class="under" onclick="join(0)">Artic Ladies ↗</button>`)}
+function soundLabel(){
+ $('.sound').setAttribute('aria-pressed',String(!audio.paused))
+ $('.sound').title='Afterglow'
+ $('.wave').setAttribute('aria-hidden','true')
+ $('.sound span:last-child').textContent=audio.paused?t('Play music','Spill musikk'):t('Pause music','Pause musikk')
+}
+audio.onplay=audio.onpause=soundLabel
+function music(){
+ if(!audio.paused){audio.pause();return}
+ audio.play().catch(error=>{
+  if(error.name!=='AbortError')alert(t('Unable to play Afterglow.','Kunne ikke spille av Afterglow.'))
+  soundLabel()
+ })
+}
+</script></html>
